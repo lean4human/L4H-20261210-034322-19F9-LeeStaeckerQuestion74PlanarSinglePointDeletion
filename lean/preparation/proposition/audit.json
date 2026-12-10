@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal input includes empty, singleton and disconnected point sets. Reducibility controls whether the deletion implication applies.",
+      "clause": "finite-planar-image",
+      "conclusion": "For each selected image the first implication leaves the reducibility hypothesis to be discharged before the deletion conclusion.",
+      "definitions": "The lattice abbreviation is Fin 2 → ℤ and the set subtype supplies the points of the digital image.",
+      "dependencies": "The point representation uses Fin and integers, and the image domain uses the set subtype and Mathlib Finite.",
+      "hypotheses": "Finite X is an instance on the point subtype and the explicit disjunction selects 4-adjacency or 8-adjacency.",
+      "nonvacuity": "Two horizontally adjacent lattice points form a finite planar image under either of the allowed adjacency cutoffs.",
+      "quantifiers": "The outer universal quantifier covers every finite planar point set X and each permitted value of u independently.",
+      "scope_and_credit": "The planar restriction is explicit in the publication. Definition 2.1 supplies both planar adjacencies and Question 7.4 itself uses broader image wording.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A point is adjacent to itself since every difference is zero and the changed-coordinate count is zero. At cutoff zero only equality is permitted.",
+      "clause": "coordinate-adjacency",
+      "conclusion": "In dimension two cutoff one permits horizontal and vertical neighbors and cutoff two also permits diagonal neighbors.",
+      "definitions": "For integers a nonzero difference of absolute value at most one has absolute value one, giving the two cases of Definition 2.1.",
+      "dependencies": "The predicate uses integer absolute difference and a filtered universe of Fin d, followed by subtype restriction.",
+      "hypotheses": "The induced predicate is evaluated on the two ambient values of points of X, including when X is the punctured subset.",
+      "nonvacuity": "A horizontal unit move satisfies both cutoffs and a unit diagonal satisfies cutoff two, so the two planar relations are distinguished.",
+      "quantifiers": "The absolute difference bound holds at every coordinate j, while the filtered finite set counts all changed coordinates at once.",
+      "scope_and_credit": "This is the reflexive coordinate convention in Definition 2.1, p. 3. The image and punctured image use the same coordinate relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflexivity allows a continuous map to identify adjacent input points in the codomain.",
+      "clause": "digital-continuity",
+      "conclusion": "Every map at a time slice and every map in the equivalence data is digitally continuous by its relation homomorphism type.",
+      "definitions": "The type R →r S is a RelHom. Its function preserves the domain relation R into the codomain relation S.",
+      "dependencies": "Mathlib RelHom supplies the underlying function and the preservation condition used by composition and identity.",
+      "hypotheses": "Both relations are the induced coordinate predicates for the image point types when used in the target.",
+      "nonvacuity": "The identity preserves adjacency and a constant map to any point of a reflexive image also preserves adjacency.",
+      "quantifiers": "Relation homomorphism preservation ranges over every adjacent ordered pair of domain points.",
+      "scope_and_credit": "Definition 2.2, p. 3, gives digital continuity as homomorphism preservation for reflexive graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero steps there is one slice and the endpoint equalities force the endpoint maps to agree.",
+      "clause": "finite-one-homotopy",
+      "conclusion": "The first and last slices are the specified maps. Lemma 2.5 is the pointwise characterization of each single 1-homotopy step.",
+      "definitions": "For the box product of Definitions 2.3 and 2.4, spatial edges impose continuity at fixed time and temporal edges impose pointwise adjacency at consecutive times.",
+      "dependencies": "Fin.castSucc and Fin.succ index consecutive times. S (f x) (g x) is the temporal condition at each point.",
+      "hypotheses": "Both endpoint maps and all time slices are RelHom values, and the coordinate codomain relation is reflexive and symmetric.",
+      "nonvacuity": "A one-slice constant-in-time family witnesses identity homotopies, and reflexivity also permits stationary positive-length steps.",
+      "quantifiers": "There exists a natural step count n and a family of n plus one time slices. Each time transition satisfies adjacency at every input point.",
+      "scope_and_credit": "Definitions 2.3–2.4 and Lemma 2.5 on p. 4 determine the 1-homotopy convention used by the authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two homotopies may have different numbers of steps, and each may have zero steps when its composite is the identity.",
+      "clause": "one-homotopy-equivalence",
+      "conclusion": "The paper writes the composites first. Time reversal is available because the coordinate adjacencies are symmetric, so the Lean endpoint order has the same meaning.",
+      "definitions": "The composite v.comp u acts on the R image and u.comp v acts on the S image, matching the two identities.",
+      "dependencies": "The clause combines relation-preserving identities and compositions with the finite box-product homotopy characterization.",
+      "hypotheses": "Each map is continuous for the two specified relations. Each composite is formed in Mathlib RelHom.",
+      "nonvacuity": "Identity maps and constant-in-time homotopies give a self-equivalence for every such digital image.",
+      "quantifiers": "There exist two maps in opposite directions, with one homotopy on each of the two image types.",
+      "scope_and_credit": "The defining paragraph before Lemma 2.9 on p. 5 concerns digital images and supplies the two composite conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cardinal inequality excludes empty X. If X is a singleton the only smaller size is zero and a map from X to empty Z is impossible.",
+      "clause": "strictly-smaller-witness",
+      "conclusion": "This is a hypothesis for deletion. A smaller digital image of the same 1-homotopy type is precisely the witness used by the planar formulation.",
+      "definitions": "Reducibility uses the cardinalities of the two finite point subtypes and their 1-homotopy equivalence for their own induced relations.",
+      "dependencies": "Mathlib Nat.card reads the finite point subtypes. The witness uses the same coordinate relation and two-map equivalence definitions.",
+      "hypotheses": "The bound on Nat.card Z is strict. There is no connectedness hypothesis and the witness need not be a subset of X.",
+      "nonvacuity": "A two-point horizontal unit segment has a singleton witness via a constant map and inclusion, with the unit edge supplying the required pointwise step.",
+      "quantifiers": "The witness dimension e, cutoff v, point set Z and its finiteness are existential. The outer image X and its cutoff u stay fixed.",
+      "scope_and_credit": "Section 7, p. 18, defines reducibility for general digital images. The archived planar formulation explicitly takes a coordinate-adjacency witness of arbitrary dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Membership p : X ensures exactly one point is deleted. The finite equivalence data can use any number of time steps for either composite.",
+      "clause": "single-point-deletion",
+      "conclusion": "The registered direction is the positive universal assertion that such a deletion preserves 1-homotopy type. The general equivalence predicate supplies both maps.",
+      "definitions": "The subtype witness p has ambient value p.val, and X set-minus its singleton gives the exact punctured set with inherited adjacency.",
+      "dependencies": "The target uses subtype membership, singleton set difference, induced adjacency and the finite 1-homotopy equivalence already defined.",
+      "hypotheses": "The input is finite and 1-reducible with one of the stated planar adjacencies. The same u is used for X and the deletion.",
+      "nonvacuity": "The paper gives a c1-adjacent four-point square as a 1-reducible example and explicitly notes the equivalence with its three-point deletion.",
+      "quantifiers": "Only after the two hypotheses is there an existential point p of the original image X and equivalence data for its deletion.",
+      "scope_and_credit": "Lee and Staecker pose Question 7.4 on p. 19 after the 2-reducibility result. The later fixed TrureTuring declaration supplies the affirmative planar answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "47a0e7b8ab1528ff8ffdda6618da883e09b5c00926a021da7dddbbec78559ccd",
+  "repository": "lean4human/L4H-20261210-034322-19F9-LeeStaeckerQuestion74PlanarSinglePointDeletion",
+  "reviewer_operation": "site-review-Cg-fBFiRee0G9GC4LW7KdUFCmm4RaWVOXLgfcex_2ak",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target retain all obligations of the explicitly registered planar coordinate-adjacency formulation of Question 7.4. This includes the universal finite planar image and both adjacency choices, the strict smaller-image witness with its own coordinate parameters, the finite box-product homotopy convention, and the existential deletion with both composite homotopies. Definitions 2.1–2.4, Lemma 2.5, the equivalence paragraph on p. 5 and reducibility on p. 18 support these clauses. The source poses Question 7.4 after the result for 2-reducibility. The cited fixed theorem provides a later formal answer to the registered formulation.",
+  "source_digest": "b78df4540f8de0f964c38b7928a81f127e7d6e029e4a50dd4f4d28350519740a",
+  "target_id": "proposition"
+}

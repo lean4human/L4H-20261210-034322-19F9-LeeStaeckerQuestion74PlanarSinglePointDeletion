@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(X,c_u)$ be a finite digital image in $\\mathbb{Z}^2$, with $u\\in\\{1,2\\}$.",
+      "id": "finite-planar-image",
+      "lean_fragment": "∀ (u : ℕ) (X : Set (LeeStaecker74Lattice 2)) [Finite X],\n    (u = 1 ∨ u = 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For points of $\\mathbb{Z}^d$, the reflexive coordinate relation $c_v$ means that each corresponding coordinate differs by at most one and at most $v$ coordinates differ. On the plane $c_1$ is 4-adjacency and $c_2$ is 8-adjacency, both including equality. All subsets carry the induced adjacency.",
+      "id": "coordinate-adjacency",
+      "lean_fragment": "  (∀ j, Int.natAbs (x j - y j) ≤ 1) ∧\n    (Finset.univ.filter fun j => x j ≠ y j).card ≤ u\n\nabbrev leeStaecker74Adjacent {d : ℕ} (u : ℕ) (X : Set (LeeStaecker74Lattice d)) :\n    X → X → Prop :=\n  fun x y => leeStaecker74CoordinateAdjacent u x.val y.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A digitally continuous map preserves adjacency.",
+      "id": "digital-continuity",
+      "lean_fragment": "def leeStaecker74OneStep (f g : R →r S) : Prop :=\n  ∀ x, S (f x) (g x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two continuous maps are 1-homotopic if they are joined by a finite sequence of continuous maps whose consecutive values are adjacent at every point.",
+      "id": "finite-one-homotopy",
+      "lean_fragment": "def leeStaecker74HomotopyIn (n : ℕ) (f g : R →r S) : Prop :=\n  ∃ h : Fin (n + 1) → (R →r S),\n    h 0 = f ∧ h (Fin.last n) = g ∧\n      ∀ i : Fin n, leeStaecker74OneStep (h i.castSucc) (h i.succ)\n\ndef leeStaecker74Homotopic (f g : R →r S) : Prop :=\n  ∃ n, leeStaecker74HomotopyIn n f g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two digital images are 1-homotopy equivalent when there are continuous maps in both directions with both composites 1-homotopic to the respective identities.",
+      "id": "one-homotopy-equivalence",
+      "lean_fragment": "def leeStaecker74HomotopyEquiv (R : α → α → Prop) (S : β → β → Prop) : Prop :=\n  ∃ (u : R →r S) (v : S →r R),\n    leeStaecker74Homotopic (RelHom.id R) (v.comp u) ∧\n      leeStaecker74Homotopic (RelHom.id S) (u.comp v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The 1-reducibility hypothesis means that there exists a finite coordinate-adjacency digital image $(Z,c_v)$ in some $\\mathbb{Z}^d$ with $d,v\\in\\mathbb{N}$ and $|Z|<|X|$ that is 1-homotopy equivalent to $(X,c_u)$.",
+      "id": "strictly-smaller-witness",
+      "lean_fragment": "  ∃ (e v : ℕ) (Z : Set (LeeStaecker74Lattice e)) (_ : Finite Z),\n    Nat.card Z < Nat.card X ∧\n      leeStaecker74HomotopyEquiv (leeStaecker74Adjacent u X) (leeStaecker74Adjacent v Z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there be a point $p\\in X$ such that $(X,c_u)$ and $(X\\setminus\\{p\\},c_u)$ are 1-homotopy equivalent?",
+      "id": "single-point-deletion",
+      "lean_fragment": "    (u = 1 ∨ u = 2) → leeStaecker74OneReducible u X →\n      ∃ p : X, leeStaecker74HomotopyEquiv\n        (leeStaecker74Adjacent u X) (leeStaecker74Adjacent u (X \\ {p.val}))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1bf1c88bbe52f1e7f9f8499c498ae950dd387586",
+  "reading": {
+    "en": {
+      "contribution": "The target registers the affirmative planar coordinate-adjacency assertion for both c1 and c2, with a smaller finite coordinate-adjacency witness allowed in any lattice dimension.",
+      "credit": "Dae-Woong Lee and P. Christopher Staecker pose Question 7.4 in arXiv:2509.03023v2. The cited fixed TrureTuring declaration subsequently proves the planar formulation.",
+      "motivation": "A finite digital image can have the same 1-homotopy type as a much smaller image. The question asks whether there is always a first reduction that removes exactly one point.",
+      "statement": "Let $(X,c_u)$ be a finite digital image in $\\mathbb{Z}^2$, with $u\\in\\{1,2\\}$. Suppose it is 1-reducible. Must there be a point $p\\in X$ such that $(X,c_u)$ and $(X\\setminus\\{p\\},c_u)$ are 1-homotopy equivalent? Prove or disprove this universal statement for the two planar coordinate adjacencies.",
+      "title": "Lee–Staecker Question 7.4 on single-point deletion in 1-reducible planar digital images"
+    },
+    "zh": {
+      "contribution": "冻结命题登记四邻接和八邻接下的平面肯定命题，允许较小的有限坐标邻接见证处于任意维整数格点。",
+      "credit": "Dae-Woong Lee 与 P. Christopher Staecker 在 arXiv:2509.03023v2 提出问题 7.4。所引 TrureTuring 固定声明后来证明该平面表述。",
+      "motivation": "有限数字图像可能与小得多的图像具有相同的 1-同伦类型。问题问能否总从删除恰好一个点开始约化。",
+      "statement": "设 $(X,c_u)$ 是 $\\mathbb{Z}^2$ 中的有限数字图像，其中 $u\\in\\{1,2\\}$。假设它是 1-可约的。是否必存在一点 $p\\in X$，使 $(X,c_u)$ 与 $(X\\setminus\\{p\\},c_u)$ 1-同伦等价？证明或否证关于这两种平面坐标邻接关系的全称命题。",
+      "title": "Lee–Staecker 问题 7.4：1-可约平面数字图像的单点删除"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-034322-19F9-LeeStaeckerQuestion74PlanarSinglePointDeletion",
+  "review_scope": {
+    "boundary_cases": "Empty or singleton X cannot satisfy the reduction witness. Homotopy permits zero steps. The coordinate predicate includes equality at every cutoff, including cutoff zero.",
+    "correspondence": {
+      "conclusion": "There exists a member p of X such that X and its singleton deletion with induced adjacency are 1-homotopy equivalent.",
+      "correspondence": "Question 7.4 supplies the implication and the existential point. The finite RelHom sequences encode box-product homotopies by checking horizontal and temporal adjacency, and both composites match the paper definition.",
+      "definitions": "Definitions 2.1–2.4, Lemma 2.5 and the paragraph before Lemma 2.9 identify coordinate adjacency, digital continuity, finite 1-homotopy and the two-map equivalence.",
+      "hypotheses": "A finite planar image with cutoff one or two has a strictly smaller finite coordinate-adjacency image of the same 1-homotopy type, in a lattice of potentially different dimension.",
+      "reviewer": "site-review-Cg-fBFiRee0G9GC4LW7KdUFCmm4RaWVOXLgfcex_2ak",
+      "scope": "The registered target concerns digital images with induced planar coordinate adjacency. Its smaller witness may use a different coordinate relation. The source roles distinguish the original authors and the fixed formal answer.",
+      "source_statement": "Question 7.4, p. 19, asks whether a 1-reducible digital image has a point whose deletion preserves 1-homotopy equivalence. The frozen wording fixes the planar coordinate-adjacency case."
+    },
+    "dependencies": "The frozen target uses Mathlib RelHom, Fin, finite point sets and Nat.card. The separate proof reference is the fixed TrureTuring declaration whose one-step composite homotopies give finite homotopies with step count one.",
+    "domains": "The original image is a finite subtype of Fin 2 → ℤ. The witness is a finite subtype of Fin e → ℤ for some natural e, and the deleted point belongs to the original subtype.",
+    "nonvacuity": "The authors present the 4-adjacent four-point square as 1-contractible. A two-point unit segment also reduces to a singleton via the constant map, inclusion and pointwise adjacency along the unit edge.",
+    "preparer": "site-publication-1bf1c88bbe52f1e7f9f8499c498ae950dd387586",
+    "reviewer": "site-review-Cg-fBFiRee0G9GC4LW7KdUFCmm4RaWVOXLgfcex_2ak",
+    "source_sha256": "b78df4540f8de0f964c38b7928a81f127e7d6e029e4a50dd4f4d28350519740a",
+    "target_digest": "39f8b615194b3940113ac5f63415e38e3641fff68ee0619db423e5fdd3c62cc4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dae-Woong Lee",
+      "P. Christopher Staecker"
+    ],
+    "locator": "Question 7.4, p. 19, following Theorem 7.3. The finite-image definition of i-reducibility is at the beginning of §7, p. 18. The planar coordinate-adjacency formulation uses Definitions 2.1–2.4 and Lemma 2.5, pp. 3–4, and the definition of i-homotopy equivalence, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Lee and Staecker pose Question 7.4 as open in arXiv:2509.03023v2. The TrureTuring project provides an affirmative formal proof for the planar coordinate-adjacency formulation at commit 60e05b8f00446405fcf3d4251896a4c004852ef7, in D5.S3.Topology.DigitalHomotopy.LeeStaeckerQuestion74.question74. Its stronger conclusion uses the literal inclusion and a single-step 1-homotopy for each composite.",
+    "revision": "1bf1c88bbe52f1e7f9f8499c498ae950dd387586",
+    "sha256": "b78df4540f8de0f964c38b7928a81f127e7d6e029e4a50dd4f4d28350519740a"
+  },
+  "source_digest": "b78df4540f8de0f964c38b7928a81f127e7d6e029e4a50dd4f4d28350519740a",
+  "sources": {
+    "README.md": {
+      "sha256": "b78df4540f8de0f964c38b7928a81f127e7d6e029e4a50dd4f4d28350519740a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nvariable {α β : Type*} {R : α → α → Prop} {S : β → β → Prop}\n\ndef leeStaecker74OneStep (f g : R →r S) : Prop :=\n  ∀ x, S (f x) (g x)\n\ndef leeStaecker74HomotopyIn (n : ℕ) (f g : R →r S) : Prop :=\n  ∃ h : Fin (n + 1) → (R →r S),\n    h 0 = f ∧ h (Fin.last n) = g ∧\n      ∀ i : Fin n, leeStaecker74OneStep (h i.castSucc) (h i.succ)\n\ndef leeStaecker74Homotopic (f g : R →r S) : Prop :=\n  ∃ n, leeStaecker74HomotopyIn n f g\n\ndef leeStaecker74HomotopyEquiv (R : α → α → Prop) (S : β → β → Prop) : Prop :=\n  ∃ (u : R →r S) (v : S →r R),\n    leeStaecker74Homotopic (RelHom.id R) (v.comp u) ∧\n      leeStaecker74Homotopic (RelHom.id S) (u.comp v)\n\nabbrev LeeStaecker74Lattice (d : ℕ) := Fin d → ℤ\n\ndef leeStaecker74CoordinateAdjacent {d : ℕ} (u : ℕ)\n    (x y : LeeStaecker74Lattice d) : Prop :=\n  (∀ j, Int.natAbs (x j - y j) ≤ 1) ∧\n    (Finset.univ.filter fun j => x j ≠ y j).card ≤ u\n\nabbrev leeStaecker74Adjacent {d : ℕ} (u : ℕ) (X : Set (LeeStaecker74Lattice d)) :\n    X → X → Prop :=\n  fun x y => leeStaecker74CoordinateAdjacent u x.val y.val\n\ndef leeStaecker74OneReducible {d : ℕ} (u : ℕ) (X : Set (LeeStaecker74Lattice d)) : Prop :=\n  ∃ (e v : ℕ) (Z : Set (LeeStaecker74Lattice e)) (_ : Finite Z),\n    Nat.card Z < Nat.card X ∧\n      leeStaecker74HomotopyEquiv (leeStaecker74Adjacent u X) (leeStaecker74Adjacent v Z)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (u : ℕ) (X : Set (LeeStaecker74Lattice 2)) [Finite X],\n    (u = 1 ∨ u = 2) → leeStaecker74OneReducible u X →\n      ∃ p : X, leeStaecker74HomotopyEquiv\n        (leeStaecker74Adjacent u X) (leeStaecker74Adjacent u (X \\ {p.val}))\n",
+    "state": "preparing",
+    "target_digest": "39f8b615194b3940113ac5f63415e38e3641fff68ee0619db423e5fdd3c62cc4"
+  },
+  "target_id": "proposition"
+}
