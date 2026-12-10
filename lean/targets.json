@@ -24,6 +24,30 @@
           "value": "该命题将可约性细化为保持 1-同伦类型的恰好一个点的删除，刻画约化过程能否总是从单点删除开始。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty or singleton X cannot satisfy the reduction witness. Homotopy permits zero steps. The coordinate predicate includes equality at every cutoff, including cutoff zero.",
+        "correspondence": {
+          "conclusion": "There exists a member p of X such that X and its singleton deletion with induced adjacency are 1-homotopy equivalent.",
+          "correspondence": "Question 7.4 supplies the implication and the existential point. The finite RelHom sequences encode box-product homotopies by checking horizontal and temporal adjacency, and both composites match the paper definition.",
+          "definitions": "Definitions 2.1–2.4, Lemma 2.5 and the paragraph before Lemma 2.9 identify coordinate adjacency, digital continuity, finite 1-homotopy and the two-map equivalence.",
+          "hypotheses": "A finite planar image with cutoff one or two has a strictly smaller finite coordinate-adjacency image of the same 1-homotopy type, in a lattice of potentially different dimension.",
+          "reviewer": "site-review-Cg-fBFiRee0G9GC4LW7KdUFCmm4RaWVOXLgfcex_2ak",
+          "scope": "The registered target concerns digital images with induced planar coordinate adjacency. Its smaller witness may use a different coordinate relation. The source roles distinguish the original authors and the fixed formal answer.",
+          "source_statement": "Question 7.4, p. 19, asks whether a 1-reducible digital image has a point whose deletion preserves 1-homotopy equivalence. The frozen wording fixes the planar coordinate-adjacency case."
+        },
+        "dependencies": "The frozen target uses Mathlib RelHom, Fin, finite point sets and Nat.card. The separate proof reference is the fixed TrureTuring declaration whose one-step composite homotopies give finite homotopies with step count one.",
+        "domains": "The original image is a finite subtype of Fin 2 → ℤ. The witness is a finite subtype of Fin e → ℤ for some natural e, and the deleted point belongs to the original subtype.",
+        "evidence": {
+          "audit_sha256": "96469f1e94a728bf17d45807133f474a90d1eec8cbb949d7b81f9c1fef34170a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "47a0e7b8ab1528ff8ffdda6618da883e09b5c00926a021da7dddbbec78559ccd"
+        },
+        "nonvacuity": "The authors present the 4-adjacent four-point square as 1-contractible. A two-point unit segment also reduces to a singleton via the constant map, inclusion and pointwise adjacency along the unit edge.",
+        "preparer": "site-publication-1bf1c88bbe52f1e7f9f8499c498ae950dd387586",
+        "reviewer": "site-review-Cg-fBFiRee0G9GC4LW7KdUFCmm4RaWVOXLgfcex_2ak",
+        "source_sha256": "b78df4540f8de0f964c38b7928a81f127e7d6e029e4a50dd4f4d28350519740a",
+        "target_digest": "39f8b615194b3940113ac5f63415e38e3641fff68ee0619db423e5fdd3c62cc4"
+      },
       "source": {
         "authors": [
           "Dae-Woong Lee",
@@ -35,7 +59,7 @@
         "revision": "1bf1c88bbe52f1e7f9f8499c498ae950dd387586",
         "sha256": "b78df4540f8de0f964c38b7928a81f127e7d6e029e4a50dd4f4d28350519740a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39f8b615194b3940113ac5f63415e38e3641fff68ee0619db423e5fdd3c62cc4"
     }
   }
