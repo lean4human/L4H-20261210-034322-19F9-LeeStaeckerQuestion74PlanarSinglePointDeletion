@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-034322-19F9-LeeStaeckerQuestion74PlanarSinglePointDeletion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(X,c_u)$ be a finite digital image in $\\mathbb{Z}^2$, with $u\\in\\{1,2\\}$. Suppose it is 1-reducible. Must there be a point $p\\in X$ such that $(X,c_u)$ and $(X\\setminus\\{p\\},c_u)$ are 1-homotopy equivalent? Prove or disprove this universal statement for the two planar coordinate adjacencies.",
+          "title": "Lee–Staecker Question 7.4 on single-point deletion in 1-reducible planar digital images",
+          "value": "The assertion refines reducibility to deletion of exactly one point while preserving the 1-homotopy type. This identifies whether a reduction can always begin by a single-point deletion."
+        },
+        "zh": {
+          "statement": "设 $(X,c_u)$ 是 $\\mathbb{Z}^2$ 中的有限数字图像，其中 $u\\in\\{1,2\\}$。假设它是 1-可约的。是否必存在一点 $p\\in X$，使 $(X,c_u)$ 与 $(X\\setminus\\{p\\},c_u)$ 1-同伦等价？证明或否证关于这两种平面坐标邻接关系的全称命题。",
+          "title": "Lee–Staecker 问题 7.4：1-可约平面数字图像的单点删除",
+          "value": "该命题将可约性细化为保持 1-同伦类型的恰好一个点的删除，刻画约化过程能否总是从单点删除开始。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dae-Woong Lee",
+          "P. Christopher Staecker"
+        ],
+        "locator": "Question 7.4, p. 19, following Theorem 7.3. The finite-image definition of i-reducibility is at the beginning of §7, p. 18. The planar coordinate-adjacency formulation uses Definitions 2.1–2.4 and Lemma 2.5, pp. 3–4, and the definition of i-homotopy equivalence, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Lee and Staecker pose Question 7.4 as open in arXiv:2509.03023v2. The TrureTuring project provides an affirmative formal proof for the planar coordinate-adjacency formulation at commit 60e05b8f00446405fcf3d4251896a4c004852ef7, in D5.S3.Topology.DigitalHomotopy.LeeStaeckerQuestion74.question74. Its stronger conclusion uses the literal inclusion and a single-step 1-homotopy for each composite.",
+        "revision": "1bf1c88bbe52f1e7f9f8499c498ae950dd387586",
+        "sha256": "b78df4540f8de0f964c38b7928a81f127e7d6e029e4a50dd4f4d28350519740a"
+      },
+      "state": "preparing",
+      "target_digest": "39f8b615194b3940113ac5f63415e38e3641fff68ee0619db423e5fdd3c62cc4"
+    }
+  }
 }
